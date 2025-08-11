@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upcoming Wine Tastings</title>
+</head>
+<body>
+    <h1>Upcoming Wine Tastings</h1>
+
+    {% if grouped_events %}
+        {% for date, occurrences in grouped_events.items %}
+            <h2>{{ date }}</h2>
+            <ul>
+                {% for occ in occurrences %}
+                    <li>
+                        <strong>{{ occ.datetime|time:"H:i" }}</strong> -
+                        {{ occ.event.name }} at {{ occ.event.shop.name }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    {% else %}
+        <p>No upcoming events found.</p>
+    {% endif %}
+</body>
+</html>
